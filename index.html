@@ -8,6 +8,7 @@
     <title>Noel Young - Backend Software Engineer</title>
     <meta name="description" content="Noel Young — backend software engineer in Barcelona. Go, PHP and Python; payment integrations, workflows and AI-powered products.">
 
+    <script>document.documentElement.classList.add('js');</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Display:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
@@ -45,51 +46,55 @@
             font-optical-sizing: auto;
         }
 
+        section[id] {
+            scroll-margin-top: 4.5rem;
+        }
+
         body {
             background: #0a0a0a;
             overflow-x: hidden;
         }
 
-        .fade-in {
+        .js .fade-in {
             opacity: 0;
             transform: translateY(30px);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .fade-in.visible {
+        .js .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .slide-in-left {
+        .js .slide-in-left {
             opacity: 0;
             transform: translateX(-50px);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .slide-in-left.visible {
+        .js .slide-in-left.visible {
             opacity: 1;
             transform: translateX(0);
         }
 
-        .slide-in-right {
+        .js .slide-in-right {
             opacity: 0;
             transform: translateX(50px);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .slide-in-right.visible {
+        .js .slide-in-right.visible {
             opacity: 1;
             transform: translateX(0);
         }
 
-        .scale-in {
+        .js .scale-in {
             opacity: 0;
             transform: scale(0.9);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        .scale-in.visible {
+        .js .scale-in.visible {
             opacity: 1;
             transform: scale(1);
         }
@@ -159,146 +164,6 @@
 
         .nav-link:hover::after {
             width: 100%;
-        }
-
-        .typing-animation {
-            overflow: hidden;
-            border-right: 2px solid #ff6b35;
-            white-space: nowrap;
-            animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
-        }
-
-        .stack-3d {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0;
-            perspective: 1000px;
-        }
-
-        .stack-layer {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            padding: 1.5rem 2rem;
-            background: linear-gradient(145deg, #1f1f1f 0%, #151515 100%);
-            border: 2px solid #2a2a2a;
-            border-radius: 1rem;
-            width: 100%;
-            max-width: 220px;
-            position: relative;
-            margin-top: -8px;
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transition-delay: var(--delay);
-            opacity: 0;
-            transform: translateY(-30px) scale(0.95);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
-            0 6px 6px rgba(0, 0, 0, 0.2),
-            inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-            inset 0 2px 4px rgba(255, 255, 255, 0.05);
-        }
-
-        .stack-layer.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        .stack-layer:first-child {
-            margin-top: 0;
-            z-index: 6;
-        }
-
-        .stack-layer:nth-child(2) {
-            z-index: 5;
-        }
-
-        .stack-layer:nth-child(3) {
-            z-index: 4;
-        }
-
-        .stack-layer:nth-child(4) {
-            z-index: 3;
-        }
-
-        .stack-layer:nth-child(5) {
-            z-index: 2;
-        }
-
-        .stack-layer:nth-child(6) {
-            z-index: 1;
-        }
-
-        .stack-layer::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(135deg, #ff6b35, #10b981);
-            border-radius: 1rem;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: -1;
-        }
-
-        .stack-layer:hover {
-            transform: translateY(-15px) scale(1.05) rotateX(5deg);
-            border-color: transparent;
-            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.4),
-            0 10px 20px rgba(16, 185, 129, 0.2),
-            inset 0 -2px 8px rgba(0, 0, 0, 0.4),
-            inset 0 2px 8px rgba(255, 255, 255, 0.1);
-            z-index: 10 !important;
-        }
-
-        .stack-layer:hover::before {
-            opacity: 1;
-        }
-
-        .stack-layer img,
-        .stack-layer svg {
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-        }
-
-        .stack-layer:hover img,
-        .stack-layer:hover svg {
-            transform: scale(1.2) rotate(360deg);
-        }
-
-        .stack-layer span {
-            color: #e0e0e0;
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .project-card {
-            transition: all 0.3s ease;
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-        }
-
-        .project-card:hover {
-            border-color: #ff6b35;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
-        }
-
-        @keyframes typing {
-            from {
-                width: 0
-            }
-            to {
-                width: 100%
-            }
-        }
-
-        @keyframes blink {
-            50% {
-                border-color: transparent;
-            }
         }
 
         .glow {
@@ -373,33 +238,61 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .js .fade-in, .js .slide-in-left, .js .slide-in-right, .js .scale-in {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        body.dialog-open {
+            overflow: hidden;
+        }
     </style>
 </head>
 <body class="text-gray-100">
 <!-- Navigation -->
-<nav
-        aria-hidden="true"
-        class="hidden md:block fixed top-0 w-full bg-black bg-opacity-90 backdrop-blur-sm z-50 border-b border-gray-800">
+<nav aria-label="Main"
+     class="fixed top-0 w-full bg-black bg-opacity-90 backdrop-blur-sm z-50 border-b border-gray-800">
     <div class="max-w-6xl mx-auto px-6 py-4">
         <div class="flex justify-between items-center">
-            <div class="text-xl font-bold font-mono">
+            <a href="#top" class="text-xl font-bold font-mono" aria-label="Back to top">
                 <span class="text-orange-500">&lt;</span>
                 <span class="gradient-text">NY</span>
                 <span class="text-orange-500">/&gt;</span>
-            </div>
-            <div class="flex gap-8">
+            </a>
+            <div class="hidden md:flex gap-8">
                 <a href="#about" class="nav-link text-gray-300 hover:text-orange-500">About</a>
                 <a href="#projects" class="nav-link text-gray-300 hover:text-orange-500">Projects</a>
                 <a href="#skills" class="nav-link text-gray-300 hover:text-orange-500">Skills</a>
                 <a href="#recommendations" class="nav-link text-gray-300 hover:text-orange-500">Recommendations</a>
                 <a href="#contact" class="nav-link text-gray-300 hover:text-orange-500">Contact</a>
             </div>
+            <button id="menu-toggle" type="button" class="md:hidden p-2 -mr-2 text-gray-300 hover:text-orange-500"
+                    aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden flex-col gap-4 pt-4 pb-2">
+            <a href="#about" class="text-gray-300 hover:text-orange-500">About</a>
+            <a href="#projects" class="text-gray-300 hover:text-orange-500">Projects</a>
+            <a href="#skills" class="text-gray-300 hover:text-orange-500">Skills</a>
+            <a href="#recommendations" class="text-gray-300 hover:text-orange-500">Recommendations</a>
+            <a href="#contact" class="text-gray-300 hover:text-orange-500">Contact</a>
         </div>
     </div>
 </nav>
 
 <!-- Hero Section -->
-<section class="min-h-screen flex items-center justify-center px-6 pt-10 md:pt-20">
+<section id="top" class="min-h-screen flex items-center justify-center px-6 pt-24 md:pt-20">
     <div class="max-w-5xl mx-auto">
         <div class="flex flex-col md:flex-row items-center gap-2 md:gap-12">
             <div>
@@ -505,9 +398,10 @@
         <h2 class="text-4xl font-heading mb-12 text-center fade-in">Notable Projects</h2>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Project - Botico -->
-            <div class="project-card rounded-lg p-6 scale-in overflow-hidden relative">
+            <div class="project-card rounded-lg p-6 scale-in relative flex flex-col">
                 <h3 class="text-xl font-heading text-white">Botico</h3>
                 <div class="text-orange-500 font-mono text-sm mt-1">Own product · Go</div>
+                <div class="text-gray-500 font-mono text-xs mt-2">Go · PostgreSQL · pgvector · LLM agents</div>
 
                 <p class="text-gray-400 mt-2 line-clamp-3">
                     <span class="text-2xl font-semibold">A</span> multi-tenant WhatsApp booking platform for appointment-based businesses, with an AI
@@ -515,15 +409,16 @@
                 </p>
 
                 <button onclick="openDialog('botico-dialog')"
-                        class="pt-4 text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto pt-4 self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project - Loonya -->
-            <div class="project-card rounded-lg p-6 scale-in overflow-hidden relative">
+            <div class="project-card rounded-lg p-6 scale-in relative flex flex-col">
                 <h3 class="text-xl font-heading text-white">Loonya</h3>
                 <div class="text-orange-500 font-mono text-sm mt-1">Own product · Python</div>
+                <div class="text-gray-500 font-mono text-xs mt-2">FastAPI · PostgreSQL · Meilisearch · Stripe</div>
 
                 <p class="text-gray-400 mt-2 line-clamp-3">
                     <span class="text-2xl font-semibold">A</span> goal and habit-tracking SaaS combining calendar, habits, goals, journal and gamification,
@@ -531,15 +426,16 @@
                 </p>
 
                 <button onclick="openDialog('loonya-dialog')"
-                        class="pt-4 text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto pt-4 self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project 1 - Nintendo -->
-            <div class="project-card rounded-lg p-6 scale-in overflow-hidden relative">
+            <div class="project-card rounded-lg p-6 scale-in relative flex flex-col">
                 <h3 class="text-xl font-heading text-white">Nintendo Payment Gateway</h3>
                 <div class="text-orange-500 font-mono text-sm mt-1">Actindo AG</div>
+                <div class="text-gray-500 font-mono text-xs mt-2">PHP · Go · MySQL · Adyen</div>
 
                 <p class="text-gray-400 mt-2 line-clamp-3">
                     <span class="text-2xl font-semibold">N</span>intendo of Europe moved its payments onto its own in-house payment gateway (backed by Adyen).
@@ -548,30 +444,32 @@
                 </p>
 
                 <button onclick="openDialog('nintendo-payment-gateway-dialog')"
-                        class="pt-4 text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto pt-4 self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project - Megafreight Service -->
-            <div class="project-card rounded-lg p-6 scale-in relative">
+            <div class="project-card rounded-lg p-6 scale-in relative flex flex-col">
                 <h3 class="text-xl font-heading text-white">Netsuite Integrations</h3>
                 <div class="text-orange-500 font-mono text-sm mt-1">Megafreight Services</div>
+                <div class="text-gray-500 font-mono text-xs mt-2">PHP · Laravel · SOAP · PostgreSQL</div>
 
                 <p class="text-gray-400 mt-2 line-clamp-3">
                     <span class="text-2xl font-semibold">D</span>esigned and implemented multiple NetSuite API integrations using the SOAP protocol in PHP to support core finance operations within a freight-forwarding environment. The integrations enabled secure...
                 </p>
 
                 <button onclick="openDialog('mf-dialog')"
-                        class="pt-4 text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto pt-4 self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project 2 - Asterisk Voip -->
-            <div class="project-card rounded-lg p-6 scale-in relative">
+            <div class="project-card rounded-lg p-6 scale-in relative flex flex-col">
                 <h3 class="text-xl font-heading text-white">Hosted VoIP Switchboard</h3>
                 <div class="text-orange-500 font-mono text-sm mt-1">Switch Telecom</div>
+                <div class="text-gray-500 font-mono text-xs mt-2">PHP · Asterisk · MySQL · Linux</div>
 
                 <p class="text-gray-400 mt-2 line-clamp-3">
                     <span class="text-2xl font-semibold">D</span>esigned and developed a fully operational VoIP switchboard solution using the Asterisk platform,
@@ -579,15 +477,16 @@
                 </p>
 
                 <button onclick="openDialog('asterisk-VoIP-dialog')"
-                        class="pt-4 text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto pt-4 self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project 3 - Nift -->
-            <div class="project-card rounded-lg p-6 scale-in relative">
+            <div class="project-card rounded-lg p-6 scale-in relative flex flex-col">
                 <h3 class="text-xl font-heading text-white">New Car Aggregator</h3>
                 <div class="text-orange-500 font-mono text-sm mt-1">Nift</div>
+                <div class="text-gray-500 font-mono text-xs mt-2">PHP · MySQL · jQuery · Google Maps</div>
 
                 <p class="text-gray-400 mt-2 line-clamp-3">
                     <span class="text-2xl font-semibold">F</span>ounded and developed a New car aggregation website with a friend of mine. The site helped a new car
@@ -595,7 +494,7 @@
                 </p>
 
                 <button onclick="openDialog('nift-dialog')"
-                        class="pt-4 text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto pt-4 self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
@@ -613,10 +512,10 @@
                 <h3 class="text-2xl font-semibold mb-6 text-gray-500 font-mono">Backend</h3>
                 <div class="flex flex-wrap gap-3">
                         <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-indigo-500 bg-opacity-10 text-indigo-500 rounded-lg border border-indigo-500 border-opacity-30 font-mono">
-                          <img src="https://cdn.simpleicons.org/php?viewbox=auto&size=20" alt="PHP" class="">
+                          <img src="https://cdn.simpleicons.org/php?viewbox=auto&size=20" alt="PHP" class="">PHP
                         </span>
                     <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-sky-500 bg-opacity-10 text-sky-500 rounded-lg border border-sky-500 border-opacity-30 font-mono">
-                          <img src="https://cdn.simpleicons.org/go?viewbox=auto&size=20" alt="Go" class="">
+                          <img src="https://cdn.simpleicons.org/go?viewbox=auto&size=20" alt="Go" class="">Go
                         </span>
                     <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-yellow-500 bg-opacity-10 text-yellow-500 rounded-lg border border-yellow-500 border-opacity-30 font-mono">
                           <img src="https://cdn.simpleicons.org/python?viewbox=auto&size=20" alt="Python" class=""> Python
@@ -629,8 +528,11 @@
                           <img src="https://cdn.simpleicons.org/symfony?viewbox=auto&size=20" alt="Symfony" class="">
                             Symfony
                         </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-teal-500 bg-opacity-10 text-teal-500 rounded-lg border border-teal-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/fastapi?viewbox=auto&size=20" alt="FastAPI" class="">FastAPI
+                        </span>
                     <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-orange-500 bg-opacity-10 text-orange-500 rounded-lg border border-orange-500 border-opacity-30 font-mono">
-                            <img src="https://cdn.simpleicons.org/mysql?viewbox=auto&size=20" alt="MySQL" class="">
+                            <img src="https://cdn.simpleicons.org/mysql?viewbox=auto&size=20" alt="MySQL" class="">MySQL
                         </span>
                     <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-blue-500 bg-opacity-10 text-blue-500 rounded-lg border border-blue-500 border-opacity-30 font-mono">
                             <img src="https://cdn.simpleicons.org/postgresql?viewbox=auto&size=20" alt="PostgreSQL"
@@ -689,14 +591,14 @@
                     <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-orange-500 bg-opacity-10 text-orange-500 rounded-lg border border-orange-500 border-opacity-30 font-mono">
                           <img src="https://cdn.simpleicons.org/Asterisk?viewbox=auto&size=20" alt="Asterisk" class="">Asterisk
                         </span>
-                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-black-500 bg-opacity-10 text-black-500 rounded-lg border border-black-500 border-opacity-30 font-mono">
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-gray-100 bg-opacity-10 text-white rounded-lg border border-gray-500 border-opacity-30 font-mono">
                           <img src="https://cdn.simpleicons.org/Linux?viewbox=auto&size=20" alt="Linux" class="">Linux
                         </span>
                     <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-yellow-500 bg-opacity-10 text-yellow-500 rounded-lg border border-yellow-500 border-opacity-30 font-mono">
                           <img src="https://cdn.simpleicons.org/doctrine?viewbox=auto&size=20" alt="Doctrine" class="">Doctrine
                         </span>
-                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-gray-500 bg-opacity-10 text-gray-500 rounded-lg border border-gray-500 border-opacity-30 font-mono">
-                          <img src="https://cdn.simpleicons.org/readthedocs?viewbox=auto&size=20" alt="Doctrine"
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-gray-500 bg-opacity-10 text-gray-300 rounded-lg border border-gray-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/readthedocs/white?viewbox=auto&size=20" alt="Documentation"
                                class="">Documentation
                         </span>
                 </div>
@@ -716,6 +618,41 @@
                     <span class="tech-badge px-4 py-1 bg-gray-700 bg-opacity-50 text-gray-300 rounded-lg border border-gray-600 font-mono">Data Structures</span>
                 </div>
             </div>
+
+            <!-- Payments & AI -->
+            <div class="slide-in-left md:col-span-2">
+                <h3 class="text-2xl font-semibold mb-6 text-gray-500 font-mono">Payments & AI</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-green-500 bg-opacity-10 text-green-500 rounded-lg border border-green-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/adyen?viewbox=auto&size=20" alt="Adyen" class="">Adyen
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-indigo-500 bg-opacity-10 text-indigo-500 rounded-lg border border-indigo-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/stripe?viewbox=auto&size=20" alt="Stripe" class="">Stripe
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-blue-500 bg-opacity-10 text-blue-500 rounded-lg border border-blue-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/paypal?viewbox=auto&size=20" alt="PayPal" class="">PayPal
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-gray-100 bg-opacity-10 text-white rounded-lg border border-gray-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/applepay/white?viewbox=auto&size=20" alt="Apple Pay" class="">Apple Pay
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-sky-500 bg-opacity-10 text-sky-500 rounded-lg border border-sky-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/googlepay?viewbox=auto&size=20" alt="Google Pay" class="">Google Pay
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-orange-500 bg-opacity-10 text-orange-500 rounded-lg border border-orange-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/anthropic/white?viewbox=auto&size=20" alt="Anthropic API" class="">Anthropic API
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-fuchsia-500 bg-opacity-10 text-fuchsia-500 rounded-lg border border-fuchsia-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/meilisearch?viewbox=auto&size=20" alt="Meilisearch" class="">Meilisearch
+                        </span>
+                    <span class="inline-flex items-center gap-2 rounded-lg tech-badge px-4 py-1 bg-blue-500 bg-opacity-10 text-blue-500 rounded-lg border border-blue-500 border-opacity-30 font-mono">
+                          <img src="https://cdn.simpleicons.org/postgresql?viewbox=auto&size=20" alt="pgvector" class="">pgvector
+                        </span>
+                    <span class="tech-badge px-4 py-1 bg-gray-700 bg-opacity-50 text-gray-300 rounded-lg border border-gray-600 font-mono">Chargebacks</span>
+                    <span class="tech-badge px-4 py-1 bg-gray-700 bg-opacity-50 text-gray-300 rounded-lg border border-gray-600 font-mono">Merchant Initiated Transactions</span>
+                    <span class="tech-badge px-4 py-1 bg-gray-700 bg-opacity-50 text-gray-300 rounded-lg border border-gray-600 font-mono">Embeddings</span>
+                    <span class="tech-badge px-4 py-1 bg-gray-700 bg-opacity-50 text-gray-300 rounded-lg border border-gray-600 font-mono">MCP</span>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -727,7 +664,7 @@
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Project Card 1 - Stefan Walke -->
-            <div class="project-card rounded-lg p-6 scale-in" style="transition-delay: 0.1s;">
+            <div class="project-card rounded-lg p-6 scale-in flex flex-col">
                 <div class="w-full">
                     <h3 class="text-xl font-heading mb-1 text-white">Stefan Walke</h3>
                     <div class="text-orange-500 font-mono text-sm mb-0">Engineering Manager</div>
@@ -740,13 +677,13 @@
 
                 </p>
                 <button onclick="openDialog('stefan-walke-dialog')"
-                        class="text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project Card 2  - Richards-->
-            <div class="project-card rounded-lg p-6 scale-in" style="transition-delay: 0.1s;">
+            <div class="project-card rounded-lg p-6 scale-in flex flex-col">
                 <div class="w-full">
                     <h3 class="text-xl font-heading mb-1 text-white">Richards Saji</h3>
                     <div class="text-orange-500 font-mono text-sm mb-0">QA Lead</div>
@@ -759,13 +696,13 @@
                 </p>
 
                 <button onclick="openDialog('richards-saji-dialog')"
-                        class="text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right float-right">
+                        class="mt-auto self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project Card 3 - Mike -->
-            <div class="project-card rounded-lg p-6 scale-in" style="transition-delay: 0.1s;">
+            <div class="project-card rounded-lg p-6 scale-in flex flex-col">
                 <div class="w-full">
                     <h3 class="text-xl font-heading mb-1 text-white">Mike Rockétt</h3>
                     <div class="text-orange-500 font-mono text-sm mb-0">Lead Software Developer</div>
@@ -775,13 +712,13 @@
                     <span class="text-2xl font-semibold">N</span>oel is an excellent backend engineer, and any team would be lucky to have him...
                 </p>
                 <button onclick="openDialog('mike-rockett-dialog')"
-                        class="text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project Card 5 - Lourens -->
-            <div class="project-card rounded-lg p-6 scale-in" style="transition-delay: 0.1s;">
+            <div class="project-card rounded-lg p-6 scale-in flex flex-col">
                 <div class="w-full">
                     <h3 class="text-xl font-heading mb-1 text-white">Lourens Nortje</h3>
                     <div class="text-orange-500 font-mono text-sm mb-0">Managing Director</div>
@@ -793,13 +730,13 @@
                     started with no PHP knowledge, but he put in the work to learn it thoroughly...
                 </p>
                 <button onclick="openDialog('lourens-nortje-dialog')"
-                        class="text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project Card 6 - Alain -->
-            <div class="project-card rounded-lg p-6 scale-in" style="transition-delay: 0.1s;">
+            <div class="project-card rounded-lg p-6 scale-in flex flex-col">
                 <div class="w-full">
                     <h3 class="text-xl font-heading mb-1 text-white">Alain Jacquet</h3>
                     <div class="text-orange-500 font-mono text-sm mb-0">Managing Director</div>
@@ -810,13 +747,13 @@
                     and skilled developer. During his time with SABEeX, he built the original platform...
                 </p>
                 <button onclick="openDialog('alain-jacquet-dialog')"
-                        class="text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
 
             <!-- Project Card 4 - Stefan Muller -->
-            <div class="project-card rounded-lg p-6 scale-in" style="transition-delay: 0.1s;">
+            <div class="project-card rounded-lg p-6 scale-in flex flex-col">
                 <div class="w-full">
                     <h3 class="text-xl font-heading mb-1 text-white">Stefan Müller</h3>
                     <div class="text-orange-500 font-mono text-sm mb-0">Senior Account Director</div>
@@ -828,7 +765,7 @@
                     most meticulous and calculated individuals I’ve ever met...
                 </p>
                 <button onclick="openDialog('stefan-muller-dialog')"
-                        class="text-orange-500 hover:text-fuchsia-400 font-mono text-sm float-right">
+                        class="mt-auto self-end text-orange-500 hover:text-fuchsia-400 font-mono text-sm">
                     View full →
                 </button>
             </div>
@@ -845,9 +782,9 @@
             I'm always open to discussing new projects, opportunities, or technical collaborations.
         </p>
 
-        <div class="flex flex-col sm:flex-row justify-center gap-8 mb-12 fade-in">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4 sm:gap-6 mb-12 fade-in">
             <a href="mailto:noeljyoung@gmail.com"
-               class="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:shadow-lg hover:shadow-orange-500/50 transition-all duration-300 transform hover:scale-105">
+               class="flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:shadow-lg hover:shadow-orange-500/50 transition-all duration-300 transform hover:scale-105">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
                     <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
@@ -856,7 +793,7 @@
             </a>
 
             <a href="https://github.com/noeljyoung" target="_blank" rel="noopener"
-               class="flex items-center gap-3 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
+               class="flex items-center justify-center gap-3 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
@@ -864,11 +801,20 @@
             </a>
 
             <a href="https://www.linkedin.com/in/noeljyoung/" target="_blank" rel="noopener"
-               class="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 text-white rounded-lg hover:shadow-lg hover:shadow-fuchsia-500/50 transition-all duration-300 transform hover:scale-105">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M6.29 18.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0020 3.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.073 4.073 0 01.8 7.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 010 16.407a11.616 11.616 0 006.29 1.84"></path>
+               class="flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 text-white rounded-lg hover:shadow-lg hover:shadow-fuchsia-500/50 transition-all duration-300 transform hover:scale-105">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
                 </svg>
                 LinkedIn
+            </a>
+
+            <a href="Noel_Young_CV_2026.pdf" download="Noel_Young_Resume.pdf"
+               class="flex items-center justify-center gap-3 px-6 py-3 text-white border border-gray-600 rounded-lg hover:border-orange-500 hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300 transform hover:scale-105">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Resume
             </a>
         </div>
     </div>
@@ -1447,18 +1393,72 @@
             }
         }
 
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            el.textContent = base + firstEnding;
+            return;
+        }
         el.textContent = "";
         tick();
     });
 
-    // dialog
+    // Dialogs: Esc, backdrop click, focus handling
+    let lastFocused = null;
+
+    document.querySelectorAll('[id$="-dialog"]').forEach(dialog => {
+        dialog.setAttribute("role", "dialog");
+        dialog.setAttribute("aria-modal", "true");
+        const title = dialog.querySelector("h3");
+        if (title) {
+            title.id = title.id || dialog.id + "-title";
+            dialog.setAttribute("aria-labelledby", title.id);
+        }
+        dialog.addEventListener("click", e => {
+            if (e.target === dialog) closeDialog(dialog.id);
+        });
+    });
+
     function openDialog(id) {
-        document.getElementById(id).classList.remove("hidden");
+        const dialog = document.getElementById(id);
+        lastFocused = document.activeElement;
+        dialog.classList.remove("hidden");
+        dialog.classList.add("visible");
+        document.body.classList.add("dialog-open");
+        const closeBtn = dialog.querySelector('button[onclick^="closeDialog"]');
+        if (closeBtn) closeBtn.focus();
     }
 
     function closeDialog(id) {
         document.getElementById(id).classList.add("hidden");
+        document.body.classList.remove("dialog-open");
+        if (lastFocused) lastFocused.focus();
     }
+
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        document.querySelectorAll('[id$="-dialog"]:not(.hidden)').forEach(d => closeDialog(d.id));
+        closeMenu();
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    function closeMenu() {
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("flex");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+        const open = mobileMenu.classList.contains("hidden");
+        if (!open) return closeMenu();
+        mobileMenu.classList.remove("hidden");
+        mobileMenu.classList.add("flex");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close menu");
+    });
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
 </script>
 
 
